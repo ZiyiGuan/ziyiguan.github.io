@@ -359,6 +359,34 @@
       display: block;
     }
 
+    .paper-heading,
+    .paper-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+    }
+
+    .paper-heading h2 {
+      flex: 1;
+      margin: 0;
+    }
+
+    .paper-links {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    #papers ol {
+      padding-left: 2em;
+      margin: 0;
+    }
+
+    #papers li.flatitem {
+      margin-left: 0;
+      padding-left: 6px;
+    }
+
     /* Flat list items */
     .flatlist {
       display: flex;
@@ -399,12 +427,16 @@
       flex: 1;
     }
 
-    .num {
+    .num,
+    .flatitem::marker {
       color: var(--muted-light);
       font-variant-numeric: tabular-nums;
+      font-size: 14px;
+    }
+
+    .num {
       min-width: 2.2em;
       flex: 0 0 auto;
-      font-size: 14px;
     }
 
     .title {
@@ -646,7 +678,8 @@
       font-size: 13.5px;
     }
 
-    /* Service sub-group headings */
+    /* Subsection headings */
+    #papers h3,
     .service-group-label {
       font-size: 12px;
       font-weight: 600;
@@ -654,6 +687,11 @@
       letter-spacing: .07em;
       color: var(--muted);
       margin: 6px 0 10px;
+    }
+
+    #papers h3 {
+      margin: 24px 0 0;
+      scroll-margin-top: calc(var(--navH, 72px) + 20px);
     }
 
     .service-group+.service-group {
@@ -1000,16 +1038,20 @@
 
     <!-- PAPERS -->
     <section id="papers" aria-label="Papers">
-      <h2>Papers</h2>
+      <div class="paper-heading">
+        <h2>Papers</h2>
+        <div class="paper-links">
+          <a href="#preprints">Preprints</a>
+          <a href="#publications">Publications</a>
+          <a href="#notes">Notes</a>
+        </div>
+      </div>
 
-      <div class="flatlist">
-
-
-        <!-- 24 -->
-        <div class="flatitem">
+      <h3 id="preprints">Preprints</h3>
+      <ol class="flatlist" reversed aria-labelledby="preprints">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">24.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1044,13 +1086,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 23 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">23.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1094,110 +1134,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 22 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">22.</div>
-              <div>
-                <div class="titleline">
-                  <button type="button" class="title paper-title-toggle" aria-expanded="false"
-                    aria-controls="paperabs22" title="Show or hide abstract">Efficient Scalable Oversight via Rewinding</button><span
-                    class="titlelinks"><a href="https://arxiv.org/abs/2610.40535" target="_blank"
-                      rel="noreferrer">[arXiv]</a> <a href="https://eprint.iacr.org/2026/2703" target="_blank"
-                      rel="noreferrer">[ePrint]</a></span>
-                </div>
-                <div class="meta">
-                  <span class="author-emphasis">Ziyi Guan</span>,
-                  <a href="https://scholar.google.com/citations?user=cPDxYXMAAAAJ&amp;hl=en" target="_blank"
-                    rel="noreferrer">Yael Tauman Kalai</a>, <a href="https://csaws.cs.technion.ac.il/~rothblum/"
-                    target="_blank" rel="noreferrer">Ron Rothblum</a>, <a href="https://zoe-xi.github.io/"
-                    target="_blank" rel="noreferrer">Zoe Xi</a>
-                </div>
-                <!-- Abstract source: https://arxiv.org/abs/2610.40535 -->
-                <div id="paperabs22" class="abstract paper-abstract">
-                  <p>Scalable oversight asks how a weak verifier can check the outputs of computations performed by
-                    more powerful AI systems. One proposed approach uses relativizing interactive proofs, in which
-                    a weak verifier checks the output of a complex oracle-aided computation by interacting with one
-                    or more powerful provers. A prominent example is debate, which is highly efficient but assumes
-                    that one of two powerful AI models, or provers, is truthful. For certain classes of oracle-aided
-                    computations, this assumption can be removed, but at substantially greater computational cost.</p>
-                  <p>In this work, we introduce <em>rewindable interactive proofs</em> (RIPs), a new model of
-                    relativizing interactive proofs for scalable oversight. In an RIP, the verifier may rewind the
-                    prover to an earlier state of the interaction and continue from there. This is possible when the
-                    prover is an AI model, since the verifier can save a snapshot of the model’s state and later
-                    restore it. We construct a relativizing RIP for computations whose outputs are robust to
-                    changing a small fraction of oracle answers. Our construction is more efficient than prior
-                    relativizing proofs that do not assume a truthful prover, and it uses no cryptography.</p>
-                  <p>In our construction the honest prover runs in time linear in that of the original computation,
-                    and the verifier, after a one-time preprocessing step, runs in time nearly linear in the input
-                    length (which can be much smaller than the computation itself). We implement our protocol,
-                    report a preliminary MNIST experiment, and show that an RIP can be faster than a state-of-the-art
-                    deployed proof system.</p>
-                  <p>RIPs may be of independent interest. Rewinding is possible whenever the verifier controls the
-                    prover’s machine, for example when the prover runs on trusted hardware or in a virtual machine
-                    whose state can be checkpointed.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 21 -->
-        <div class="flatitem">
-          <div class="row">
-            <div class="left">
-              <div class="num">21.</div>
-              <div>
-                <div class="titleline">
-                  <button type="button" class="title paper-title-toggle" aria-expanded="false"
-                    aria-controls="paperabs18" title="Show or hide abstract">Can AI Oversight Be Zero Knowledge?</button><span
-                    class="titlelinks"><a href="https://arxiv.org/abs/2610.01995" target="_blank"
-                      rel="noreferrer">[arXiv]</a> <a href="https://eprint.iacr.org/2026/2299" target="_blank"
-                      rel="noreferrer">[ePrint]</a></span>
-                </div>
-                <div class="meta">
-                  <a href="https://ic-people.epfl.ch/~achiesa/" target="_blank" rel="noreferrer">Alessandro Chiesa</a>,
-                  <span class="author-emphasis">Ziyi Guan</span>, <a href="https://burcu-yildiz.github.io/"
-                    target="_blank" rel="noreferrer">Burcu Yıldız</a>
-                </div>
-                <!-- Abstract source: https://arxiv.org/abs/2610.01995 -->
-                <div id="paperabs18" class="abstract paper-abstract">
-                  <p>AI systems increasingly produce outputs from confidential data, such as a fitness-for-duty
-                    assessment from medical records or the predicted properties of a drug candidate from its secret
-                    structure. It is important to verify that such outputs are correct without revealing the
-                    underlying data. A recent line of work studies verification of AI outputs via interactive proofs
-                    and debate for oracle-aided computation, where correctness may depend on an oracle such as human
-                    judgment, a physical experiment, or the web. These works focus on verification by a verifier
-                    that runs much faster than the computation. However, such efficient verification is impossible
-                    for general oracle-aided computation, and these works therefore rely on additional assumptions.
-                    We focus instead on privacy: allowing the verifier to run in time polynomial in the computation,
-                    we ask whether interactive arguments for oracle-aided computation can be zero knowledge, so that
-                    the verifier learns nothing about the confidential data beyond the correctness of the
-                    output.</p>
-                  <p>We prove that, in general, they cannot. In the random oracle model, there are no zero-knowledge
-                    proofs for all oracle-aided computations, even if both the prover and the verifier are allowed
-                    to run much longer than the computation itself. The impossibility extends to debate, a canonical
-                    model for scalable oversight.</p>
-                  <p>On the positive side, we show that if the oracle attaches a cryptographic signature to each of
-                    its answers, then every oracle-aided computation can be verified in zero knowledge with an
-                    efficient prover and verifier, assuming only collision-resistant hash functions. Beyond privacy,
-                    this also gives an alternative approach to scalable oversight that relies neither on an honest
-                    opponent, as in debate, nor on the robustness of the computation, as in prior single-prover
-                    protocols.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 20 -->
-        <div class="flatitem">
-          <div class="row">
-            <div class="left">
-              <div class="num">20.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1232,13 +1173,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 19 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">19.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1276,13 +1215,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 18 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">18.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1320,13 +1257,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 17 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">17.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1362,13 +1297,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 16 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">16.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1405,13 +1338,109 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
+      </ol>
 
-        <!-- 15 -->
-        <div class="flatitem">
+      <h3 id="publications">Publications</h3>
+      <ol class="flatlist" reversed aria-labelledby="publications">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">15.</div>
+              <div>
+                <div class="titleline">
+                  <button type="button" class="title paper-title-toggle" aria-expanded="false"
+                    aria-controls="paperabs22" title="Show or hide abstract">Efficient Scalable Oversight via Rewinding</button><span
+                    class="titlelinks"><a href="https://arxiv.org/abs/2610.40535" target="_blank"
+                      rel="noreferrer">[arXiv]</a> <a href="https://eprint.iacr.org/2026/2703" target="_blank"
+                      rel="noreferrer">[ePrint]</a></span>
+                </div>
+                <div class="meta">
+                  <span class="author-emphasis">Ziyi Guan</span>,
+                  <a href="https://scholar.google.com/citations?user=cPDxYXMAAAAJ&amp;hl=en" target="_blank"
+                    rel="noreferrer">Yael Tauman Kalai</a>, <a href="https://csaws.cs.technion.ac.il/~rothblum/"
+                    target="_blank" rel="noreferrer">Ron Rothblum</a>, <a href="https://zoe-xi.github.io/"
+                    target="_blank" rel="noreferrer">Zoe Xi</a><br>
+                  ICLR 2027 (15th International Conference on Learning Representations)
+                </div>
+                <!-- Abstract source: https://arxiv.org/abs/2610.40535 -->
+                <div id="paperabs22" class="abstract paper-abstract">
+                  <p>Scalable oversight asks how a weak verifier can check the outputs of computations performed by
+                    more powerful AI systems. One proposed approach uses relativizing interactive proofs, in which
+                    a weak verifier checks the output of a complex oracle-aided computation by interacting with one
+                    or more powerful provers. A prominent example is debate, which is highly efficient but assumes
+                    that one of two powerful AI models, or provers, is truthful. For certain classes of oracle-aided
+                    computations, this assumption can be removed, but at substantially greater computational cost.</p>
+                  <p>In this work, we introduce <em>rewindable interactive proofs</em> (RIPs), a new model of
+                    relativizing interactive proofs for scalable oversight. In an RIP, the verifier may rewind the
+                    prover to an earlier state of the interaction and continue from there. This is possible when the
+                    prover is an AI model, since the verifier can save a snapshot of the model’s state and later
+                    restore it. We construct a relativizing RIP for computations whose outputs are robust to
+                    changing a small fraction of oracle answers. Our construction is more efficient than prior
+                    relativizing proofs that do not assume a truthful prover, and it uses no cryptography.</p>
+                  <p>In our construction the honest prover runs in time linear in that of the original computation,
+                    and the verifier, after a one-time preprocessing step, runs in time nearly linear in the input
+                    length (which can be much smaller than the computation itself). We implement our protocol,
+                    report a preliminary MNIST experiment, and show that an RIP can be faster than a state-of-the-art
+                    deployed proof system.</p>
+                  <p>RIPs may be of independent interest. Rewinding is possible whenever the verifier controls the
+                    prover’s machine, for example when the prover runs on trusted hardware or in a virtual machine
+                    whose state can be checkpointed.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="flatitem">
+          <div class="row">
+            <div class="left">
+              <div>
+                <div class="titleline">
+                  <button type="button" class="title paper-title-toggle" aria-expanded="false"
+                    aria-controls="paperabs18" title="Show or hide abstract">Can AI Oversight Be Zero Knowledge?</button><span
+                    class="titlelinks"><a href="https://arxiv.org/abs/2610.01995" target="_blank"
+                      rel="noreferrer">[arXiv]</a> <a href="https://eprint.iacr.org/2026/2299" target="_blank"
+                      rel="noreferrer">[ePrint]</a></span>
+                </div>
+                <div class="meta">
+                  <a href="https://ic-people.epfl.ch/~achiesa/" target="_blank" rel="noreferrer">Alessandro Chiesa</a>,
+                  <span class="author-emphasis">Ziyi Guan</span>, <a href="https://burcu-yildiz.github.io/"
+                    target="_blank" rel="noreferrer">Burcu Yıldız</a><br>
+                  ICLR 2027 (15th International Conference on Learning Representations)
+                </div>
+                <!-- Abstract source: https://arxiv.org/abs/2610.01995 -->
+                <div id="paperabs18" class="abstract paper-abstract">
+                  <p>AI systems increasingly produce outputs from confidential data, such as a fitness-for-duty
+                    assessment from medical records or the predicted properties of a drug candidate from its secret
+                    structure. It is important to verify that such outputs are correct without revealing the
+                    underlying data. A recent line of work studies verification of AI outputs via interactive proofs
+                    and debate for oracle-aided computation, where correctness may depend on an oracle such as human
+                    judgment, a physical experiment, or the web. These works focus on verification by a verifier
+                    that runs much faster than the computation. However, such efficient verification is impossible
+                    for general oracle-aided computation, and these works therefore rely on additional assumptions.
+                    We focus instead on privacy: allowing the verifier to run in time polynomial in the computation,
+                    we ask whether interactive arguments for oracle-aided computation can be zero knowledge, so that
+                    the verifier learns nothing about the confidential data beyond the correctness of the
+                    output.</p>
+                  <p>We prove that, in general, they cannot. In the random oracle model, there are no zero-knowledge
+                    proofs for all oracle-aided computations, even if both the prover and the verifier are allowed
+                    to run much longer than the computation itself. The impossibility extends to debate, a canonical
+                    model for scalable oversight.</p>
+                  <p>On the positive side, we show that if the oracle attaches a cryptographic signature to each of
+                    its answers, then every oracle-aided computation can be verified in zero knowledge with an
+                    efficient prover and verifier, assuming only collision-resistant hash functions. Beyond privacy,
+                    this also gives an alternative approach to scalable oversight that relies neither on an honest
+                    opponent, as in debate, nor on the robustness of the computation, as in prior single-prover
+                    protocols.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="flatitem">
+          <div class="row">
+            <div class="left">
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1445,13 +1474,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 14 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">14.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1497,13 +1524,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 13 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">13.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1539,13 +1564,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 12 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">12.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1587,13 +1610,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 11 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">11.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1631,13 +1652,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 10 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">10.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1671,13 +1690,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 9 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">9.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1715,13 +1732,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 8 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">8.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1753,13 +1768,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 7 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">7.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1802,13 +1815,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 6 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">6.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1851,13 +1862,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 5 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">5.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1888,13 +1897,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 4 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">4.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1932,13 +1939,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 3 -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">3.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -1973,13 +1978,14 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
+      </ol>
 
-        <!-- 2 -->
-        <div class="flatitem">
+      <h3 id="notes">Notes</h3>
+      <ol class="flatlist" reversed aria-labelledby="notes">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">2.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -2018,13 +2024,11 @@
               </div>
             </div>
           </div>
-        </div>
+        </li>
 
-        <!-- 1 (ADDED) -->
-        <div class="flatitem">
+        <li class="flatitem">
           <div class="row">
             <div class="left">
-              <div class="num">1.</div>
               <div>
                 <div class="titleline">
                   <button type="button" class="title paper-title-toggle" aria-expanded="false"
@@ -2068,9 +2072,8 @@
               </div>
             </div>
           </div>
-        </div>
-
-      </div>
+        </li>
+      </ol>
     </section>
 
     <!-- TALKS -->
