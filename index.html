@@ -50,6 +50,7 @@
       --bg: #ffffff;
       --text: #111111;
       --text-soft: #1f2937;
+      --note-red: #bf0000;
       --muted: #6b7280;
       --muted-light: #9ca3af;
       --line: #e5e7eb;
@@ -70,6 +71,7 @@
         --bg: #0f1115;
         --text: #e7e9ee;
         --text-soft: #cbd2dc;
+        --note-red: #ff8585;
         --muted: #98a1ad;
         --muted-light: #6b7280;
         --line: #262b34;
@@ -602,6 +604,20 @@
       text-align: center;
     }
 
+    .paper-note {
+      color: var(--note-red);
+      max-width: 88ch;
+      margin: 10px 0 0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .paper-note a {
+      border-bottom: none;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
     .author-emphasis {
       font-weight: 650;
     }
@@ -1049,6 +1065,52 @@
 
       <h3 id="preprints">Preprints</h3>
       <ol class="flatlist" reversed aria-labelledby="preprints">
+        <li class="flatitem">
+          <div class="row">
+            <div class="left">
+              <div>
+                <div class="titleline">
+                  <button type="button" class="title paper-title-toggle" aria-expanded="false"
+                    aria-controls="paperabs25" title="Show or hide abstract">Incrementally Verifiable Computation in the Random Oracle Model</button><span
+                    class="titlelinks"><a href="ivc-rom.pdf" target="_blank" rel="noreferrer">[PDF]</a></span>
+                </div>
+                <div class="meta">
+                  <span class="author-emphasis">Ziyi Guan</span>
+                </div>
+                <!-- Abstract source: ivc-rom.pdf -->
+                <div id="paperabs25" class="abstract paper-abstract">
+                  <p>Incrementally verifiable computation (IVC), introduced by Valiant (2008), allows a verifier
+                    to check a long computation without replaying it. At each step, the prover updates a short
+                    proof that the current state is reachable from the initial state.</p>
+                  <p>Valiant asked whether IVC is possible in the random oracle model (ROM). He proposed a
+                    construction that recursively composes proofs of knowledge. Instantiating it with the
+                    computationally sound proofs of Micali (2000) would require a non-black-box use of the
+                    random oracle. This approach was later ruled out in the ROM. More generally,
+                    <em>Valiant’s conjecture</em> states that IVC for deterministic computations (IVC for P)
+                    is impossible in the ROM.</p>
+                  <p>We disprove this conjecture by giving the first construction of IVC for P from a random
+                    oracle alone. We also implement our construction. On iterated SHA-256, our implementation
+                    is competitive with existing IVC implementations.</p>
+                  <p>What about IVC for NP? Here the prover receives a local witness at each step. Assuming
+                    one-way functions exist, we rule out IVC for NP with black-box knowledge soundness in the
+                    ROM. This leaves open whether IVC for NP with ordinary soundness is possible.</p>
+                </div>
+                <p class="paper-note">
+                  <strong>Note added December 22, 2026.</strong>
+                  Following the release of
+                  <a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000012-pq-zcash/notes/recursion/random-oracle-incremental-proofs.md"
+                    target="_blank" rel="noreferrer">Anthropic’s note on incremental proofs</a>, I am posting this
+                  preliminary draft to timestamp my results. At first glance, we obtain a better asymptotic bound
+                  on the number of rounds in the interactive proof underlying our construction for P and prove
+                  the impossibility result for NP under a weaker assumption. The code is not yet ready for
+                  release, and the writing after Section&nbsp;2 still needs work. Over the next few days, I
+                  will revise those sections and add a detailed comparison with Anthropic’s results.
+                </p>
+              </div>
+            </div>
+          </div>
+        </li>
+
         <li class="flatitem">
           <div class="row">
             <div class="left">
